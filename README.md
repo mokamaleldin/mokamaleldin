@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-11-28 — JavaScript: collect independent task outcomes with allSettled**
+**2026-11-29 — SaaS integrations: retry Stripe API v1 writes safely**
 
-- Collect every outcome from independent promise-returning tasks: `const outcomes = await Promise.allSettled([loadPosts(), loadStats()]);`.
-- Check `outcome.status` first: fulfilled entries expose `outcome.value`, while rejected entries expose `outcome.reason`.
-- Pair task labels with outcomes in input order; the returned array preserves that order even when tasks finish in a different order.
+- For Stripe API v1 `POST` requests, identify one intended operation with a random `Idempotency-Key`, such as a UUID.
+- Keep the same key and parameters across retries of that operation; generate a new key for a genuinely new operation.
+- Keys can be pruned once they are at least 24 hours old; reusing a pruned key can execute a new request, so duplicate protection is not indefinite.
 
-Source: [ECMAScript specification — Promise.allSettled](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.allsettled).
+Source: [Stripe API documentation — idempotent requests](https://docs.stripe.com/api/idempotent_requests).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
