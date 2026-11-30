@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-11-29 — SaaS integrations: retry Stripe API v1 writes safely**
+**2026-11-30 — React: keep list items identifiable with stable keys**
 
-- For Stripe API v1 `POST` requests, identify one intended operation with a random `Idempotency-Key`, such as a UUID.
-- Keep the same key and parameters across retries of that operation; generate a new key for a genuinely new operation.
-- Keys can be pruned once they are at least 24 hours old; reusing a pruned key can execute a new request, so duplicate protection is not indefinite.
+- Use a stable data ID for each sibling: `cards.map(card => <Card key={card.id} title={card.title} />)`.
+- Avoid array indexes for reorderable lists and do not generate keys during rendering with `Math.random()`; stable keys help preserve the right item state.
+- React does not pass `key` to `Card` as a normal prop; pass `id={card.id}` separately if the component needs the identifier.
 
-Source: [Stripe API documentation — idempotent requests](https://docs.stripe.com/api/idempotent_requests).
+Source: [React documentation — keeping list items in order with key](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
