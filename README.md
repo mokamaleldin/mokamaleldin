@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-11-30 — React: keep list items identifiable with stable keys**
+**2026-12-01 — TypeScript: check object shapes with satisfies**
 
-- Use a stable data ID for each sibling: `cards.map(card => <Card key={card.id} title={card.title} />)`.
-- Avoid array indexes for reorderable lists and do not generate keys during rendering with `Math.random()`; stable keys help preserve the right item state.
-- React does not pass `key` to `Card` as a normal prop; pass `id={card.id}` separately if the component needs the identifier.
+- Check a dashboard object’s keys and value types with `const stats = { queued: 3, label: "Drafts" } satisfies Record<"queued" | "label", number | string>;`.
+- Keep useful per-property inference: `stats.label.toUpperCase()` and `stats.queued.toFixed(0)` remain valid with this declaration.
+- Use a finite key union in `Record` to catch missing or extra keys on the object literal; a typo such as `queueed` fails the check.
 
-Source: [React documentation — keeping list items in order with key](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key).
+Source: [TypeScript documentation — the satisfies operator](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
