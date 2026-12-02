@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-01 — TypeScript: check object shapes with satisfies**
+**2026-12-02 — Next.js App Router: control link prefetching**
 
-- Check a dashboard object’s keys and value types with `const stats = { queued: 3, label: "Drafts" } satisfies Record<"queued" | "label", number | string>;`.
-- Keep useful per-property inference: `stats.label.toUpperCase()` and `stats.queued.toFixed(0)` remain valid with this declaration.
-- Use a finite key union in `Record` to catch missing or extra keys on the object literal; a typo such as `queueed` fails the check.
+- Import `Link` from `next/link` for internal navigation: `<Link href="/projects">Browse projects</Link>` provides client-side routing.
+- Check prefetching in a production build; it is disabled in development and normally starts when a link enters the viewport.
+- For rarely used links, consider `<Link href="/archive" prefetch={false}>Archive</Link>` to disable both viewport and hover prefetching in the App Router.
 
-Source: [TypeScript documentation — the satisfies operator](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator).
+Source: [Next.js documentation — Link and prefetch](https://nextjs.org/docs/app/api-reference/components/link#prefetch).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
