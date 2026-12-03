@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-02 — Next.js App Router: control link prefetching**
+**2026-12-03 — Tailwind CSS v4: keep utility classes detectable**
 
-- Import `Link` from `next/link` for internal navigation: `<Link href="/projects">Browse projects</Link>` provides client-side routing.
-- Check prefetching in a production build; it is disabled in development and normally starts when a link enters the viewport.
-- For rarely used links, consider `<Link href="/archive" prefetch={false}>Archive</Link>` to disable both viewport and hover prefetching in the App Router.
+- Avoid constructing `bg-${tone}-100`; Tailwind reads source as text and cannot infer the completed class names.
+- Map states to full utility strings: `const badgeStyles = { active: "bg-emerald-100 text-emerald-900", paused: "bg-amber-100 text-amber-900" };`, then use `className={badgeStyles[status]}`.
+- If a shared UI package is excluded from automatic detection, register it with `@source "../node_modules/@example/ui";` in your Tailwind stylesheet; adjust the path relative to that stylesheet.
 
-Source: [Next.js documentation — Link and prefetch](https://nextjs.org/docs/app/api-reference/components/link#prefetch).
+Source: [Tailwind CSS documentation — detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
