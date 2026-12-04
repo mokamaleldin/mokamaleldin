@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-03 — Tailwind CSS v4: keep utility classes detectable**
+**2026-12-04 — Node.js: compose file streams with pipeline**
 
-- Avoid constructing `bg-${tone}-100`; Tailwind reads source as text and cannot infer the completed class names.
-- Map states to full utility strings: `const badgeStyles = { active: "bg-emerald-100 text-emerald-900", paused: "bg-amber-100 text-amber-900" };`, then use `className={badgeStyles[status]}`.
-- If a shared UI package is excluded from automatic detection, register it with `@source "../node_modules/@example/ui";` in your Tailwind stylesheet; adjust the path relative to that stylesheet.
+- Import `pipeline` from `node:stream/promises`, `createReadStream` and `createWriteStream` from `node:fs`, and `createGzip` from `node:zlib`; compress a log with `await pipeline(createReadStream("audit.log"), createGzip(), createWriteStream("audit.log.gz"));`.
+- Report completion only after `await pipeline(...)` succeeds, and handle rejection with `try/catch` so read, transform, or write errors are not missed.
+- Create an `AbortController` and pass `{ signal: controller.signal }` as the last pipeline argument; `controller.abort()` stops the pipeline with an `AbortError`.
 
-Source: [Tailwind CSS documentation — detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files).
+Source: [Node.js documentation — stream pipeline promises](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-options).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
