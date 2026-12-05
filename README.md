@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-04 — Node.js: compose file streams with pipeline**
+**2026-12-05 — Express 5: parse and validate JSON request bodies**
 
-- Import `pipeline` from `node:stream/promises`, `createReadStream` and `createWriteStream` from `node:fs`, and `createGzip` from `node:zlib`; compress a log with `await pipeline(createReadStream("audit.log"), createGzip(), createWriteStream("audit.log.gz"));`.
-- Report completion only after `await pipeline(...)` succeeds, and handle rejection with `try/catch` so read, transform, or write errors are not missed.
-- Create an `AbortController` and pass `{ signal: controller.signal }` as the last pipeline argument; `controller.abort()` stops the pipeline with an `AbortError`.
+- Put the JSON parser before the route handler and choose an explicit size limit: `app.post("/api/labels", express.json({ limit: "16kb" }), createLabel);`.
+- The default parser matches `application/json`; `req.body` can be `undefined` when no body is parsed, so handle that case.
+- Validate fields before string methods: check `typeof req.body?.name === "string"` before calling `req.body.name.trim()`; reject other types with a `400` response.
 
-Source: [Node.js documentation — stream pipeline promises](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-options).
+Source: [Express 5 documentation — JSON parser and input validation](https://expressjs.com/en/5x/api/express/).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
