@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-05 — Express 5: parse and validate JSON request bodies**
+**2026-12-06 — Git: stage a focused change one hunk at a time**
 
-- Put the JSON parser before the route handler and choose an explicit size limit: `app.post("/api/labels", express.json({ limit: "16kb" }), createLabel);`.
-- The default parser matches `application/json`; `req.body` can be `undefined` when no body is parsed, so handle that case.
-- Validate fields before string methods: check `typeof req.body?.name === "string"` before calling `req.body.name.trim()`; reject other types with a `400` response.
+- Stage selected README hunks with `git add -p -- README.md`; choose `y` for a hunk or `n` to leave it unstaged.
+- If you stage too much, `git restore --staged -- README.md` resets only that file’s index entry to `HEAD`, preserving your working-tree edits.
+- Review the staged result with `git diff --cached -- README.md`; `git diff -- README.md` shows the edits still outside the staging area.
 
-Source: [Express 5 documentation — JSON parser and input validation](https://expressjs.com/en/5x/api/express/).
+Sources: Git documentation — [add](https://git-scm.com/docs/git-add), [restore](https://git-scm.com/docs/git-restore), and [diff](https://git-scm.com/docs/git-diff).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
