@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-06 — Git: stage a focused change one hunk at a time**
+**2026-12-07 — SaaS: make Stripe webhook handlers reliable**
 
-- Stage selected README hunks with `git add -p -- README.md`; choose `y` for a hunk or `n` to leave it unstaged.
-- If you stage too much, `git restore --staged -- README.md` resets only that file’s index entry to `HEAD`, preserving your working-tree edits.
-- Review the staged result with `git diff --cached -- README.md`; `git diff -- README.md` shows the edits still outside the staging area.
+- Verify the raw request body, `Stripe-Signature` header, and endpoint signing secret with Stripe’s SDK before changing subscription access.
+- Persist processed `event.id` values and make subscription-access updates idempotent; a retry should not grant a workspace the same benefit twice.
+- Hand verified events to a durable queue, then return `2xx` promptly; keep slower subscription and email work in a worker.
 
-Sources: Git documentation — [add](https://git-scm.com/docs/git-add), [restore](https://git-scm.com/docs/git-restore), and [diff](https://git-scm.com/docs/git-diff).
+Source: [Stripe documentation — webhook handling and best practices](https://docs.stripe.com/webhooks).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
