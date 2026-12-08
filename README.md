@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-07 — SaaS: make Stripe webhook handlers reliable**
+**2026-12-08 — JavaScript: default missing values with ??**
 
-- Verify the raw request body, `Stripe-Signature` header, and endpoint signing secret with Stripe’s SDK before changing subscription access.
-- Persist processed `event.id` values and make subscription-access updates idempotent; a retry should not grant a workspace the same benefit twice.
-- Hand verified events to a durable queue, then return `2xx` promptly; keep slower subscription and email work in a worker.
+- Use `const retries = options.retries ?? 3;` when only `null` or `undefined` should trigger a default; an explicit `0` remains `0`.
+- Defer fallback work: `const draft = cachedDraft ?? buildDraft();` calls `buildDraft()` only when `cachedDraft` is nullish.
+- Group mixed logical operators explicitly: `(savedTitle || suggestedTitle) ?? "Untitled"` is valid; mixing `??` directly with `||` or `&&` causes a syntax error.
 
-Source: [Stripe documentation — webhook handling and best practices](https://docs.stripe.com/webhooks).
+Source: [MDN JavaScript documentation — nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
