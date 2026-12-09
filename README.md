@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-08 — JavaScript: default missing values with ??**
+**2026-12-09 — TypeScript: narrow unknown input before use**
 
-- Use `const retries = options.retries ?? 3;` when only `null` or `undefined` should trigger a default; an explicit `0` remains `0`.
-- Defer fallback work: `const draft = cachedDraft ?? buildDraft();` calls `buildDraft()` only when `cachedDraft` is nullish.
-- Group mixed logical operators explicitly: `(savedTitle || suggestedTitle) ?? "Untitled"` is valid; mixing `??` directly with `||` or `&&` causes a syntax error.
+- Use an `unknown` boundary for parsed JSON with `const input: unknown = JSON.parse(raw);` so accessing its fields requires narrowing.
+- Check before calling methods: `if (typeof input === "string") { const label = input.trim(); }`. For object payloads, validate each required field.
+- An assertion like `input as Preferences` is removed during compilation; it does not check whether the data matches that shape.
 
-Source: [MDN JavaScript documentation — nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing).
+Sources: TypeScript documentation — [unknown](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown) and [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
