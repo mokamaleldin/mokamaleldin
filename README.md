@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-09 — TypeScript: narrow unknown input before use**
+**2026-12-10 — React: connect form labels and hints with useId**
 
-- Use an `unknown` boundary for parsed JSON with `const input: unknown = JSON.parse(raw);` so accessing its fields requires narrowing.
-- Check before calling methods: `if (typeof input === "string") { const label = input.trim(); }`. For object payloads, validate each required field.
-- An assertion like `input as Preferences` is removed during compilation; it does not check whether the data matches that shape.
+- Import `useId` from `react` and generate a unique ID with `const emailId = useId();` at the top level of your form component.
+- Associate the label and input using `<label htmlFor={emailId}>Work email</label>` and `<input id={emailId} type="email" />`.
+- Derive `const hintId = emailId + "-hint";` for helper text; set `id={hintId}` on that text and `aria-describedby={hintId}` on the input.
 
-Sources: TypeScript documentation — [unknown](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown) and [type assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions).
+Source: [React documentation — useId for accessibility attributes](https://react.dev/reference/react/useId).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
