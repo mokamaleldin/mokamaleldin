@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-10 — React: connect form labels and hints with useId**
+**2026-12-11 — Next.js App Router: place loading UI around slow content**
 
-- Import `useId` from `react` and generate a unique ID with `const emailId = useId();` at the top level of your form component.
-- Associate the label and input using `<label htmlFor={emailId}>Work email</label>` and `<input id={emailId} type="email" />`.
-- Derive `const hintId = emailId + "-hint";` for helper text; set `id={hintId}` on that text and `aria-describedby={hintId}` on the input.
+- Add `app/projects/loading.tsx` with `export default function Loading() { return <p>Loading projects...</p>; }` for a lightweight route fallback.
+- This file wraps the segment’s page and descendants in `Suspense`; it does not cover data awaited by the same segment’s layout.
+- For a slow activity panel, import `Suspense` from `react` and wrap its async component: `<Suspense fallback={<ActivitySkeleton />}><ActivityFeed /></Suspense>`.
 
-Source: [React documentation — useId for accessibility attributes](https://react.dev/reference/react/useId).
+Source: [Next.js documentation — loading UI and streaming with Suspense](https://nextjs.org/docs/app/api-reference/file-conventions/loading).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
