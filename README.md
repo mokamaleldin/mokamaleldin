@@ -37,6 +37,6 @@ Source: [Next.js documentation — loading UI and streaming with Suspense](https
 
 <h3 align="left">Connect with me:</h3>
 <p align="left">
-<a href="https://www.linkedin.com/in/mokamaleldin/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="mohamed-kamaleldin" height="30" width="40" /></a>
-<a href="https://instagram.com/mokamaleldin" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="mokamaleldin" height="30" width="40" /></a>
+<a href="https://www.linkedin.com/in/mokamaleldin/" target="_blank" rel="noopener"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="Mohamed Kamaleldin on LinkedIn (opens in a new tab)" height="30" width="40" /></a>
+<a href="https://instagram.com/mokamaleldin" target="_blank" rel="noopener"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="Mohamed Kamaleldin on Instagram (opens in a new tab)" height="30" width="40" /></a>
 </p>
