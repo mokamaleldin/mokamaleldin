@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-11 — Next.js App Router: place loading UI around slow content**
+**2026-12-12 — Tailwind CSS: make interactive states clearer**
 
-- Add `app/projects/loading.tsx` with `export default function Loading() { return <p>Loading projects...</p>; }` for a lightweight route fallback.
-- This file wraps the segment’s page and descendants in `Suspense`; it does not cover data awaited by the same segment’s layout.
-- For a slow activity panel, import `Suspense` from `react` and wrap its async component: `<Suspense fallback={<ActivitySkeleton />}><ActivityFeed /></Suspense>`.
+- Make keyboard focus visible with `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600` on a button.
+- In React, bind a button’s `disabled={isSaving}` prop to pending work, then use `disabled:opacity-50 disabled:cursor-not-allowed` for visual feedback.
+- Apply `motion-safe:animate-pulse` to an optional status indicator; that animation class applies only when the user has not requested reduced motion.
 
-Source: [Next.js documentation — loading UI and streaming with Suspense](https://nextjs.org/docs/app/api-reference/file-conventions/loading).
+Source: [Tailwind CSS documentation — focus, disabled, and motion variants](https://tailwindcss.com/docs/hover-focus-and-other-states).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
