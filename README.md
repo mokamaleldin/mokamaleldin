@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-12 — Tailwind CSS: make interactive states clearer**
+**2026-12-13 — Node.js: read text files relative to an ES module**
 
-- Make keyboard focus visible with `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600` on a button.
-- In React, bind a button’s `disabled={isSaving}` prop to pending work, then use `disabled:opacity-50 disabled:cursor-not-allowed` for visual feedback.
-- Apply `motion-safe:animate-pulse` to an optional status indicator; that animation class applies only when the user has not requested reduced motion.
+- Resolve a nearby file with `const fileUrl = new URL("./settings.json", import.meta.url);` so its location is relative to the module.
+- Import `readFile` from `node:fs/promises` and use `const text = await readFile(fileUrl, "utf8");` to receive decoded text rather than a buffer.
+- Attempt the read inside `try/catch` and handle read failures directly; a preliminary `access()` check can race with file changes by another process.
 
-Source: [Tailwind CSS documentation — focus, disabled, and motion variants](https://tailwindcss.com/docs/hover-focus-and-other-states).
+Sources: Node.js documentation — [file reading](https://nodejs.org/api/fs.html#fspromisesreadfilepath-options) and [module-relative URLs](https://nodejs.org/api/esm.html#importmetaurl).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
