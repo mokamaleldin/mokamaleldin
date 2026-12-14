@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-13 — Node.js: read text files relative to an ES module**
+**2026-12-14 — Express 5: keep parent parameters in nested routers**
 
-- Resolve a nearby file with `const fileUrl = new URL("./settings.json", import.meta.url);` so its location is relative to the module.
-- Import `readFile` from `node:fs/promises` and use `const text = await readFile(fileUrl, "utf8");` to receive decoded text rather than a buffer.
-- Attempt the read inside `try/catch` and handle read failures directly; a preliminary `access()` check can race with file changes by another process.
+- Create a child router with `const taskRouter = express.Router({ mergeParams: true });` when its handlers need parameters from the parent path; the default is `false`.
+- Mount it with `app.use("/projects/:projectId/tasks", taskRouter);` and add `taskRouter.get("/:taskId", handler);` so the handler can read both `req.params.projectId` and `req.params.taskId`.
+- Give parent and child parameters distinct names, such as `projectId` and `taskId`; reusing one name makes the child value override the parent value.
 
-Sources: Node.js documentation — [file reading](https://nodejs.org/api/fs.html#fspromisesreadfilepath-options) and [module-relative URLs](https://nodejs.org/api/esm.html#importmetaurl).
+Source: [Express 5 Router documentation](https://expressjs.com/en/5x/api/router/).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
