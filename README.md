@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-14 — Express 5: keep parent parameters in nested routers**
+**2026-12-15 — Git: use a worktree for a parallel fix**
 
-- Create a child router with `const taskRouter = express.Router({ mergeParams: true });` when its handlers need parameters from the parent path; the default is `false`.
-- Mount it with `app.use("/projects/:projectId/tasks", taskRouter);` and add `taskRouter.get("/:taskId", handler);` so the handler can read both `req.params.projectId` and `req.params.taskId`.
-- Give parent and child parameters distinct names, such as `projectId` and `taskId`; reusing one name makes the child value override the parent value.
+- From an existing checkout, run `git worktree add -b fix/sidebar ../project-sidebar` to create a new branch from `HEAD` in its own directory without switching the current checkout.
+- Use `git worktree list` to check each worktree's path and branch before editing; linked worktrees share the repository but have separate working files and indexes.
+- After committing the fix, return to the original checkout and run `git worktree remove ../project-sidebar`; without `--force`, removal requires no tracked modifications or untracked files.
 
-Source: [Express 5 Router documentation](https://expressjs.com/en/5x/api/router/).
+Source: [Git worktree documentation](https://git-scm.com/docs/git-worktree).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
