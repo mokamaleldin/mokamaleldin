@@ -26,13 +26,13 @@ Excited about the endless possibilities of technology. Let's build something ama
 <!-- DAILY-DEV-NOTE:START -->
 <h3 align="left">Daily Dev Note</h3>
 
-**2026-12-15 — Git: use a worktree for a parallel fix**
+**2026-12-16 — SaaS: isolate tenant-owned project data**
 
-- From an existing checkout, run `git worktree add -b fix/sidebar ../project-sidebar` to create a new branch from `HEAD` in its own directory without switching the current checkout.
-- Use `git worktree list` to check each worktree's path and branch before editing; linked worktrees share the repository but have separate working files and indexes.
-- After committing the fix, return to the original checkout and run `git worktree remove ../project-sidebar`; without `--force`, removal requires no tracked modifications or untracked files.
+- Bind the active tenant to verified authentication and current membership on the server; a `tenantId` sent by the browser still needs authorization.
+- When projects share a table, parameterize the lookup with `WHERE tenant_id = :verifiedTenantId AND id = :projectId`, then check the caller's permission for that project.
+- Stop the request if its tenant context is absent or invalid; avoid a fallback that loads a project using only its ID.
 
-Source: [Git worktree documentation](https://git-scm.com/docs/git-worktree).
+Source: [OWASP multi-tenant security guidance](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html).
 <!-- DAILY-DEV-NOTE:END -->
 
 <h3 align="left">Connect with me:</h3>
